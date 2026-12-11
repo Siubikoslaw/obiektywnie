@@ -270,35 +270,19 @@ details[open] > summary::after { content: "\2212"; }
 
 .gallery-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 
-/* Christmas teaser on the homepage */
-.xmas-teaser { position: relative; overflow: hidden; padding: 4.5rem 0; background: #fbf6ee; }
-.xmas-teaser::before, .xmas-teaser::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; z-index: 3; }
-.xmas-teaser::before { top: 0; background: repeating-linear-gradient(135deg, #b3202f 0 12px, #ffffff 12px 24px); }
-.xmas-teaser::after { bottom: 0; background: repeating-linear-gradient(135deg, #1f6b46 0 12px, #ffffff 12px 24px); }
-.xmas-snow { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-.xmas-snow span {
-    position: absolute; top: -12px; left: var(--x); width: var(--s); height: var(--s);
-    border-radius: 50%; background: var(--c); opacity: .55;
-    box-shadow: 0 0 0 1px rgba(0,0,0,.06);
-    animation: xmas-fall var(--d) linear var(--l) infinite;
+/* Christmas background for the homepage teaser (static, same size as the original banner) */
+.xmas-teaser {
+    padding: 4rem 0;
+    background-color: #123d2a;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(255,210,120,.9) 0 2px, rgba(255,210,120,.22) 3px, transparent 11px),
+        radial-gradient(circle at 70% 65%, rgba(235,95,95,.85) 0 2px, rgba(235,95,95,.2) 3px, transparent 11px),
+        radial-gradient(circle at 45% 80%, rgba(255,255,255,.85) 0 1.5px, rgba(255,255,255,.18) 3px, transparent 9px),
+        radial-gradient(circle at 85% 20%, rgba(255,210,120,.8) 0 2px, rgba(255,210,120,.2) 3px, transparent 10px),
+        radial-gradient(ellipse at center, #1d5a3d 0%, #0e3322 75%);
+    background-size: 170px 120px, 230px 150px, 140px 110px, 260px 170px, 100% 100%;
 }
-@keyframes xmas-fall {
-    0%   { transform: translate(0, 0); opacity: 0; }
-    10%  { opacity: .6; }
-    50%  { transform: translate(var(--w), 130px); }
-    90%  { opacity: .6; }
-    100% { transform: translate(0, 330px); opacity: 0; }
-}
-.xmas-cane { position: absolute; bottom: 8px; width: 54px; z-index: 1; transform-origin: bottom center; animation: xmas-sway 5s ease-in-out infinite; display: none; }
-.xmas-cane svg { display: block; width: 100%; height: auto; }
-.xmas-cane-left { left: 6%; }
-.xmas-cane-right { right: 6%; transform: scaleX(-1); animation-name: xmas-sway-r; animation-delay: -2s; }
-@keyframes xmas-sway   { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-@keyframes xmas-sway-r { 0%,100% { transform: scaleX(-1) rotate(-4deg); } 50% { transform: scaleX(-1) rotate(4deg); } }
-@media (min-width: 768px) { .xmas-cane { display: block; } }
-.xmas-teaser .xmas-btn { display: inline-block; background: #b3202f; box-shadow: 0 6px 16px rgba(179,32,47,.25); }
-.xmas-teaser .xmas-btn:hover { background: #8f1824; transform: translateY(-2px); }
-@media (prefers-reduced-motion: reduce) {
-    .xmas-snow span, .xmas-cane { animation: none; }
-    .xmas-snow span { opacity: .35; top: 40%; }
-}
+.xmas-teaser h2 { color: #ffffff; }
+.xmas-teaser p { color: rgba(255,255,255,.88); }
+.xmas-teaser a { background: #b3202f; }
+.xmas-teaser a:hover { background: #8f1824; }
