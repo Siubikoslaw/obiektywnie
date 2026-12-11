@@ -267,3 +267,5 @@ details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 details > summary::after { content: "+"; float: right; font-size: 1.5rem; line-height: 1; }
 details[open] > summary::after { content: "\2212"; }
+
+.gallery-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
